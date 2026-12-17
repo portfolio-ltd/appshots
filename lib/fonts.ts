@@ -1,36 +1,63 @@
-import { Inter, JetBrains_Mono, Nunito, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
-import type { FontId } from "./constants";
-import type { RenderFonts } from "./render/draw";
+import {
+  Bricolage_Grotesque,
+  Caveat,
+  Fraunces,
+  Fredoka,
+  Instrument_Serif,
+  Inter,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Space_Grotesk,
+} from "next/font/google";
+import { FONT_IDS, TYPEFACES, type FontId } from "./typefaces";
 
-// All five are SIL Open Font License fonts, self-hosted by next/font at build
-// time — exported screenshots look identical on every machine.
+// The nine families of `lib/typefaces.ts`, self-hosted by next/font at build
+// time. Three of them double as the site's own type and are preloaded; the
+// rest are only fetched when the studio draws with them.
 
-export const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
-export const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"], display: "swap" });
-export const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin", "latin-ext"], display: "swap" });
-export const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin", "latin-ext"], display: "swap" });
-export const jetbrainsMono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin", "latin-ext"], display: "swap" });
+// next/font reads these options at build time, so each call spells them out as literals.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin", "latin-ext"], display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin", "latin-ext"], display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin", "latin-ext"], display: "swap", preload: false, adjustFontFallback: false });
+const instrumentSerif = Instrument_Serif({ subsets: ["latin", "latin-ext"], display: "swap", preload: false, adjustFontFallback: false, weight: "400", style: ["normal", "italic"] });
+const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], display: "swap", preload: false, adjustFontFallback: false, style: ["normal", "italic"] });
+const fredoka = Fredoka({ subsets: ["latin", "latin-ext"], display: "swap", preload: false, adjustFontFallback: false });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin", "latin-ext"], display: "swap", preload: false, adjustFontFallback: false });
+const caveat = Caveat({ subsets: ["latin", "latin-ext"], display: "swap", preload: false, adjustFontFallback: false });
 
-export const fontVariables = [inter, jakarta, playfair, nunito, jetbrainsMono].map((f) => f.variable).join(" ");
+export const fontVariables = [inter, bricolage, jetbrainsMono].map((f) => f.variable).join(" ");
 
-const RENDER_FONTS: Record<FontId, RenderFonts> = {
-  display: { family: jakarta.style.fontFamily, headlineWeight: 800, subWeight: 500 },
-  sans: { family: inter.style.fontFamily, headlineWeight: 700, subWeight: 500 },
-  serif: { family: playfair.style.fontFamily, headlineWeight: 700, subWeight: 500 },
-  rounded: { family: nunito.style.fontFamily, headlineWeight: 800, subWeight: 600 },
-  mono: { family: jetbrainsMono.style.fontFamily, headlineWeight: 700, subWeight: 500 },
+/** CSS font-family for each typeface, as the renderer wants it. */
+export const RENDER_FONTS: Record<FontId, string> = {
+  grotesk: bricolage.style.fontFamily,
+  sans: inter.style.fontFamily,
+  display: jakarta.style.fontFamily,
+  serif: instrumentSerif.style.fontFamily,
+  soft: fraunces.style.fontFamily,
+  rounded: fredoka.style.fontFamily,
+  tech: spaceGrotesk.style.fontFamily,
+  mono: jetbrainsMono.style.fontFamily,
+  hand: caveat.style.fontFamily,
 };
 
-export function renderFonts(id: FontId): RenderFonts {
-  return RENDER_FONTS[id] ?? RENDER_FONTS.display;
-}
+let loading: Promise<void> | null = null;
 
-/** Canvas text silently falls back to a system font if the web font isn't loaded yet. */
-export async function ensureFontsLoaded(id: FontId): Promise<void> {
-  if (typeof document === "undefined" || !document.fonts) return;
-  const f = renderFonts(id);
-  await Promise.all([
-    document.fonts.load(`${f.headlineWeight} 64px ${f.family}`),
-    document.fonts.load(`${f.subWeight} 32px ${f.family}`),
-  ]).catch(() => undefined);
+/**
+ * Canvas text falls back to a system font, silently, when a web font has not
+ * arrived yet, and the caption is then measured and wrapped wrongly. Every
+ * render waits for this first.
+ */
+export function ensureRenderFonts(): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts) return Promise.resolve();
+  loading ??= Promise.all(
+    FONT_IDS.flatMap((id) => {
+      const face = TYPEFACES[id];
+      return [
+        ...face.weights.map((w) => `${w} 32px ${RENDER_FONTS[id]}`),
+        ...(face.italics ?? []).map((w) => `italic ${w} 32px ${RENDER_FONTS[id]}`),
+      ].map((font) => document.fonts.load(font).catch(() => undefined));
+    }),
+  ).then(() => undefined);
+  return loading;
 }

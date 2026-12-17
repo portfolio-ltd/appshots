@@ -1,0 +1,12 @@
+{
+  "name": "appshots",
+  "owner": { "name": "Portfolio Ltd", "url": "https://portfolio.ltd" },
+  "metadata": { "description": "Store screenshots for App Store and Google Play, designed and rendered from the terminal." },
+  "plugins": [
+    {
+      "name": "appshots",
+      "source": "./",
+      "description": "Design and render App Store and Google Play screenshots from raw captures, offline, with appshots-cli."
+    }
+  ]
+}

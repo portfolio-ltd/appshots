@@ -1,1 +1,1 @@
-AppShots — store-ready App Store and Google Play screenshots, made in your browser
+AppShots: App Store and Google Play screenshots rendered from raw captures by one command

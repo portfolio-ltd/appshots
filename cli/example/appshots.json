@@ -1,14 +1,17 @@
 {
+  "$schema": "https://appshots.portfolio.ltd/schema.json",
   "out": "out",
-  "template": "night-glow",
+  "app": { "name": "Notchday" },
+  "theme": "marker",
   "devices": {
-    "ios-iphone-6.9": "../../public/examples/notchday-{key}.jpg",
-    "ios-iphone-6.3": "../../public/examples/notchday-{key}.jpg"
+    "ios-iphone-6.9": "../../public/examples/notchday-{key}.jpg"
   },
   "shots": [
-    { "key": "today", "headline": "Tap once.\nKeep the chain.", "subheading": "Every habit you're building, on one screen." },
-    { "key": "streaks", "headline": "Months of progress,\nat a glance.", "subheading": "The days you showed up, and the ones you didn't." },
-    { "key": "stats", "headline": "Know what's\nworking.", "subheading": "Momentum, consistency, best days and more." },
-    { "key": "light", "headline": "No account.\nNo subscription.", "subheading": "Your data stays on your device.", "style": { "glowColor": "#d4a373" } }
+    { "key": "today", "headline": "Tap once.\n*Keep the chain.*", "subheading": "" },
+    { "key": "streaks", "headline": "Months of progress\n*at a glance*", "subheading": "The days you showed up, and the ones you didn't." },
+    { "key": "stats", "headline": "Know what's\n*working*", "subheading": "Momentum, consistency, best days and more." },
+    { "key": "detail", "headline": "Every day\n*counts*", "subheading": "Streaks, best runs and a full history for each habit." },
+    { "key": "add", "headline": "Daily. Weekly.\n*Monthly.*", "subheading": "Each habit on its own schedule." },
+    { "key": "light", "headline": "No account.\n*No subscription.*", "subheading": "Your data stays on your device." }
   ]
 }

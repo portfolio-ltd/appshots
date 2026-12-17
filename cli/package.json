@@ -1,7 +1,7 @@
 {
   "name": "appshots-cli",
-  "version": "1.0.0",
-  "description": "Generate store-ready App Store and Google Play screenshots from the command line.",
+  "version": "2.0.0",
+  "description": "App Store and Google Play screenshots from your raw captures: designed themes, exact store sizes, one command. No browser needed.",
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
@@ -14,7 +14,12 @@
     "google-play",
     "screenshots",
     "aso",
-    "cli"
+    "cli",
+    "fastlane",
+    "ios",
+    "android",
+    "claude-code",
+    "agent-skill"
   ],
   "type": "module",
   "bin": {
@@ -28,22 +33,27 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/cli.mjs --packages=external --banner:js='#!/usr/bin/env node'",
+    "build": "node scripts/build.mjs",
     "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "example": "node dist/cli.mjs render example/appshots.json"
+    "example": "node dist/cli.mjs render example/appshots.json",
+    "gallery": "node scripts/gallery.mjs"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.2.5",
-    "@fontsource/jetbrains-mono": "^5.2.5",
-    "@fontsource/nunito": "^5.2.5",
-    "@fontsource/playfair-display": "^5.2.5",
-    "@fontsource/plus-jakarta-sans": "^5.2.5",
     "@napi-rs/canvas": "^1.1.1"
   },
   "devDependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/inter": "^5.2.5",
+    "@fontsource/jetbrains-mono": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@types/node": "^22",
     "esbuild": "^0.25.0",
-    "typescript": "^5",
-    "@types/node": "^22"
+    "typescript": "^5"
   }
 }

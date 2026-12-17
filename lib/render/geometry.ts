@@ -1,11 +1,7 @@
-import type { FrameKind } from "../constants";
+import type { FrameKind } from "../devices";
+import type { Rect } from "./paths";
 
-export interface Rect {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
+export type { Rect };
 
 /**
  * Device chrome measured around a screen of `screenW × screenH`, in a local
@@ -87,5 +83,40 @@ export function rotatedBounds(w: number, h: number, deg: number) {
   return {
     w: w * Math.cos(a) + h * Math.sin(a),
     h: w * Math.sin(a) + h * Math.cos(a),
+  };
+}
+
+/** Natural screen aspect for the frame when the screenshot's is `aspect` (w / h). */
+function screenAspectFor(frame: FrameKind, aspect: number) {
+  // Laptops show landscape content; portrait screenshots are cropped to 16:10.
+  if (frame === "laptop") return aspect >= 1 ? aspect : 16 / 10;
+  return aspect;
+}
+
+/** A device measured around a screen one unit wide (or tall, when it lies on its side). */
+export interface UnitDevice {
+  /** Screen size in units, upright. Multiply by a scale to get pixels. */
+  screenW: number;
+  screenH: number;
+  /** Size of everything drawn, as seen on the canvas (already swapped for sideways devices). */
+  boxW: number;
+  boxH: number;
+  /** Phones and tablets holding a landscape screenshot are drawn rotated -90°. */
+  sideways: boolean;
+}
+
+export function unitDevice(frame: FrameKind, screenshotAspect: number): UnitDevice {
+  const raw = screenshotAspect > 0 ? screenshotAspect : 9 / 19.5;
+  const sideways = frame !== "laptop" && frame !== "none" && raw > 1;
+  const aspect = screenAspectFor(frame, raw);
+  const screenW = sideways ? 1 / aspect : 1;
+  const screenH = sideways ? 1 : 1 / aspect;
+  const geo = frameGeometry(frame, screenW, screenH);
+  return {
+    screenW,
+    screenH,
+    boxW: sideways ? geo.box.h : geo.box.w,
+    boxH: sideways ? geo.box.w : geo.box.h,
+    sideways,
   };
 }

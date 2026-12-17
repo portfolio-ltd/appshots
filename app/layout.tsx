@@ -3,16 +3,16 @@ import { fontVariables } from "@/lib/fonts";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const title = "AppShots — Store-ready screenshots in your browser";
+const title = "AppShots: designed App Store and Google Play screenshots from one command";
 const description =
-  "Free, open-source generator for App Store and Google Play screenshots. Device frames, headlines and exact store sizes, rendered entirely in your browser.";
+  "Free, open-source CLI, agent skill and browser studio that turn raw app captures into store screenshots with real art direction, at exact store sizes. No browser, no API key, no account.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
+  title: { default: title, template: `%s · ${SITE_NAME}` },
   description,
   alternates: { canonical: "/" },
-  // Share images come from app/opengraph-image.png and app/twitter-image.png.
+  // Share images come from app/opengraph-image.jpg and app/twitter-image.jpg.
   openGraph: { type: "website", siteName: SITE_NAME, url: "/", title, description },
   twitter: { card: "summary_large_image", title, description },
 };

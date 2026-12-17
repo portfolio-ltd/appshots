@@ -1,132 +1,143 @@
 # AppShots
 
-**Store-ready App Store and Google Play screenshots, made in your browser.**
+**Store screenshots that look designed, from one command.**
 
-Drop in raw simulator screenshots, pick a look, and download a ZIP of polished marketing screenshots: device frames, headlines, gradients and stickers, at the exact resolutions each store accepts. No account, no upload, no server. Your screenshots never leave your machine.
-
-**[Try it at appshots.portfolio.ltd →](https://appshots.portfolio.ltd)**
+AppShots turns raw simulator captures into App Store and Google Play screenshots with real art direction: hand-drawn outlines, considered type, a different composition for each screenshot, and the exact pixel sizes each store accepts. It runs as a CLI, as a skill for your coding agent, and as a studio in the browser. All three share one renderer.
 
 [![CI](https://github.com/portfolio-ltd/appshots/actions/workflows/ci.yml/badge.svg)](https://github.com/portfolio-ltd/appshots/actions/workflows/ci.yml)
 [![npm: appshots-cli](https://img.shields.io/npm/v/appshots-cli?label=appshots-cli)](https://www.npmjs.com/package/appshots-cli)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
-![Screenshots made with AppShots from real captures of Notchday and LocalSpend: Night Glow, Soft Daylight and Violet & Lilac templates, plus a Google Play feature graphic](docs/showcase.png)
+![Five App Store screenshots of a habit tracker in the Marker theme: blue hand-drawn phone outlines, orange crayon shapes and underlined headlines on paper](docs/showcase.webp)
 
-No screenshots of your own yet? Click **Try with sample screenshots** on the home page to open a finished sample project.
-
-## Features
-
-- **Exact store sizes.** Every export matches an accepted resolution: iPhone 6.9″/6.5″/6.3″/6.1″, iPhone Duo (inner and outer displays), iPad 13″/11″/9.7″, Apple Watch, and Play phone, 7″/10″ tablet, Chromebook, Wear OS, Android TV, Android Automotive and Android XR, plus the **Play feature graphic** (1024×500), which reuses your first phone screenshot unless you add one. Store count limits are checked before export, each device shows the current store rule (required, optional, scaled or deadline), and files over Google Play's size limits are re-encoded as JPEG automatically.
-- **What you see is what you export.** The editor preview and the export use the same canvas renderer, so they cannot drift apart.
-- **Real device frames.** iPhone with Dynamic Island, an unfolded iPhone Duo, Android phones with a punch-hole camera, iPad, Android tablets, a Chromebook-style laptop and Apple Watch, all drawn in code. You can also use a floating card or a full-bleed layout.
-- **Typography that holds up.** Five bundled open-source fonts with auto-fit and balanced line wrapping, colour emoji, and multi-line headlines (press Enter for "Tap once.↵Keep the chain.").
-- **Lighting and layout.** Gradients with a soft glow behind the caption or the device, and a "fill" mode where the device spans the canvas and runs off the edge.
-- **Templates that work as a set.** One-click looks applied to every screenshot at once. Some templates give each screenshot its own colour while sharing one base, and step numbers are optional.
-- **Captions for the whole set.** Built-in suggestions need no setup. With your own Anthropic API key, Claude looks at each screenshot, plus any README or notes you paste, and writes a caption for what that screen shows. Your key and downscaled copies of your screenshots go straight from your browser to `api.anthropic.com` and nowhere else.
-- **Drafts survive reloads.** Settings live in `localStorage` and screenshots in IndexedDB, on your device only.
-
-![The design editor](docs/editor.png)
+That image is the output of `appshots render` on five raw captures. No design tool was opened.
 
 ## Quick start
 
-The quickest way is to use the hosted version at **[appshots.portfolio.ltd](https://appshots.portfolio.ltd)**. It's the same code as this repo, and everything still runs in your browser.
-
-To run it locally (requires Node.js 20+):
+You need Node.js 20 or newer, and a folder of plain captures of your app (no frames, no captions).
 
 ```bash
-git clone https://github.com/portfolio-ltd/appshots.git
-cd appshots
-npm install
-npm run dev
+npx appshots-cli init ./screenshots   # writes appshots.json from the captures it finds
+npx appshots-cli try                  # one image: your screens in every theme
+npx appshots-cli render               # the store-size files, plus a contact sheet
 ```
 
-Open <http://localhost:3000>. No environment variables or accounts are needed.
-
-## Command line
-
-The same renderer runs headless, so you can regenerate every screenshot whenever the app changes, locally or in CI. Describe your screens once in `appshots.json`:
+`init` reads each capture's pixel size, works out the device, and writes one caption slot per screen. Write the captions, pick a theme from the `try` sheet, render.
 
 ```json
 {
-  "template": "night-glow",
+  "theme": "marker",
   "devices": {
-    "ios-iphone-6.9": "raw/phone-{key}.png",
-    "play-phone": "raw/android-{key}.png"
+    "ios-iphone-6.9": "screenshots/iphone-{key}.png",
+    "play-phone": "screenshots/android-{key}.png"
   },
   "shots": [
-    { "key": "home", "headline": "Tap once.\nKeep the chain.", "subheading": "Every habit you're building, on one screen." }
+    { "key": "today", "headline": "Tap once.\n*Keep the chain.*" },
+    { "key": "stats", "headline": "Know what's\n*working*", "subheading": "Momentum, best days and more." }
   ]
 }
 ```
 
-```bash
-npx appshots-cli init      # sample config
-npx appshots-cli render    # writes appshots-out/<store>/<device>/01-home.png
+`*Asterisks*` mark the words that carry the point; each theme underlines, highlights, boxes or re-typesets them. The full reference is in [cli/README.md](cli/README.md).
+
+## Let your coding agent do it
+
+The repo is also an agent skill. It teaches the agent the whole job: look at each capture, write captions that sell the screen, choose a theme that suits the app, render, look at the contact sheet and fix what is off.
+
+Claude Code:
+
+```
+/plugin install appshots --marketplace portfolio-ltd/appshots
 ```
 
-Requires Node.js 20+ and nothing else. Full options are in [cli/README.md](cli/README.md), and the package is [appshots-cli on npm](https://www.npmjs.com/package/appshots-cli).
+Any agent that reads the open skills format (Codex, Cursor, Gemini CLI and others):
+
+```bash
+npx skills add portfolio-ltd/appshots
+```
+
+Then ask for "store screenshots for this app".
+
+## Themes
+
+Eleven themes. A theme sets the type pairing, how the device is drawn, how key words are marked, and a composition for each position in the set. Each has several palettes, and your brand colour drops in with `"colors": { "accent": "#…" }`.
+
+| | |
+| --- | --- |
+| ![marker](public/gallery/marker.webp) **marker**: hand-drawn outlines, crayon shapes, paper | ![editorial](public/gallery/editorial.webp) **editorial**: black on white, serif accents, line-drawn devices |
+| ![bubbly](public/gallery/bubbly.webp) **bubbly**: pastel, rounded type, a line through the set | ![night-glow](public/gallery/night-glow.webp) **night-glow**: near-black with coloured light |
+| ![aurora](public/gallery/aurora.webp) **aurora**: grainy mesh gradient, serif italic key words | ![brutal](public/gallery/brutal.webp) **brutal**: flat colour, thick outlines, hard shadows |
+| ![soft-daylight](public/gallery/soft-daylight.webp) **soft-daylight**: pale, quiet, clean | ![swiss](public/gallery/swiss.webp) **swiss**: huge type on a strict left edge, numbered |
+| ![terminal](public/gallery/terminal.webp) **terminal**: grid, monospace, wireframe device | ![pop](public/gallery/pop.webp) **pop**: one hue in alternating bold and pale panels |
+| ![retro](public/gallery/retro.webp) **retro**: sunburst, warm print colours, grain | |
+
+Every image above is the same four captures and the same captions.
+
+## What it takes care of
+
+- **Exact store sizes.** iPhone, iPad, Apple Watch, Android phones and tablets, Chromebook, Wear OS, Android TV, Automotive, XR and the Play feature graphic. `appshots devices` lists them.
+- **Files the stores accept.** PNG without an alpha channel (App Store Connect rejects the RGBA files most tools write), JPEG when a PNG would pass Google Play's size limit.
+- **Store rules.** `appshots check` flags prices, rankings, calls to action, Apple recognitions, type-only sets and unreadable caption colours before review does. Ratings and testimonials, which Google Play does not allow, are left out of Play images automatically.
+- **Both stores from one file.** A screen is captioned once and rendered for every device. `locales` adds translations.
+- **fastlane.** `appshots render --fastlane` writes straight into the folders `deliver` and `supply` upload from.
+- **The same pixels every time.** Every hand-drawn wobble comes from a seed, so a set can live in git and be regenerated in CI.
+
+```yaml
+# .github/workflows/screenshots.yml
+- run: npx appshots-cli@2 render --strict
+- uses: actions/upload-artifact@v4
+  with:
+    name: store-screenshots
+    path: appshots-out
+```
+
+## The studio
+
+[appshots.portfolio.ltd/studio](https://appshots.portfolio.ltd/studio) is the same renderer in a browser tab: drop captures, pick a theme, type captions, download a ZIP. Nothing is uploaded; there is no server. The ZIP also holds `appshots.json` and your captures, so `npx appshots-cli render` reproduces it from a terminal later.
+
+## How it compares
+
+There are good tools in each of these groups, and some do things AppShots does not, such as 3D device mockups or free-form layout.
+
+| Approach | A whole set takes | Needs | The UI shown is | Store-rule checks |
+| --- | --- | --- | --- | --- |
+| **AppShots** | One command, or your coding agent | Nothing but Node | Your real captures | Built in |
+| Browser-based generators | Manual, per screenshot | A browser session, often an account | Your real captures | Rarely |
+| Headless-browser toolkits | Scripted | Chrome or Playwright, a dev server | Your real captures | No |
+| AI image generators | A prompt | A paid image API | Redrawn, can differ from the app | No |
+| Design-tool templates | Manual, per screenshot | A design tool and its export step | Your real captures | No |
 
 ## How it works
 
-1. **App info.** Name, description and category, plus the stores and devices you're targeting.
-2. **Upload.** Add raw screenshots per device (PNG, JPEG or WebP, any resolution). The order you add them is the order they're exported in.
-3. **Design.** Each screenshot has its own design. Use templates, "Apply this style to all" or story mode to keep the set consistent.
-4. **Export.** Review every output against the store checklist, then download one ZIP:
-
 ```
-app-store/iphone-6.3/01.png        1206×2622
-app-store/iphone-duo-inner/01.png  2007×2853
-app-store/ipad-13/01.png           2064×2752
-play-store/phone/01.png            1080×1920
-play-store/chromebook/01.png       1920×1080
-play-store/xr/01.png               3840×2400
-…
+appshots.json ──▶ resolveDesign ──▶ buildScene ──▶ drawScene ──▶ PNG
+   (config)        (theme + overrides)  (pure layout)   (canvas)
 ```
 
-## Deploying
-
-AppShots is a fully static site (`output: "export"`). `npm run build` writes everything to `out/`, which you can host anywhere:
-
-- **Vercel / Netlify / Cloudflare Pages:** import the repo. The defaults work.
-- **GitHub Pages or any sub-path:** build with `NEXT_PUBLIC_BASE_PATH=/your-repo npm run build`.
-
-## Project layout
-
-```
-app/                 Pages: landing, onboarding, upload, customise (editor), export
-components/          DesignCanvas (live preview), controls, shadcn/ui primitives
-lib/render/          The renderer — pure layout + geometry, and canvas drawing
-lib/constants.ts     Device specs (output sizes, frames, store limits), templates
-lib/export.ts        Full-resolution render, size-limit handling, ZIP
-lib/autodesign.ts    Caption generation (local heuristic + Claude BYOK, which sees the screens)
-cli/                 The command-line version (appshots-cli), sharing lib/render and lib/constants
-lib/demo.ts          The sample project (real Notchday captures in public/examples/)
-lib/shots.ts         Borrowed screenshots (the feature graphic reuses a phone shot)
-lib/persist.ts       Draft storage (localStorage)
-lib/files.ts         Screenshot storage (IndexedDB)
-tests/               Vitest unit tests for layout, wrapping and specs
-```
-
-The renderer is split so the hard parts are testable without a browser. `lib/render/layout.ts` and `lib/render/geometry.ts` are pure functions that take a `measure` callback. `lib/render/draw.ts` is the only code that touches a canvas.
+- `lib/config.ts`: the config model, validation, store-rule checks and output planning.
+- `lib/themes.ts`: the eleven themes as data.
+- `lib/render/scene.ts`: turns one screenshot's design into a flat list of drawing operations. Pure and seeded: no canvas, no DOM, no randomness that is not derived from the seed.
+- `lib/render/draw.ts`: the only file that touches a canvas. It uses the standard 2D context, which browsers and [`@napi-rs/canvas`](https://github.com/Brooooooklyn/canvas) both implement, so the CLI and the studio draw the same pixels.
+- `cli/`: the `appshots-cli` package. `skills/appshots/`: the agent skill. `app/`: the site and studio, a static Next.js export.
 
 ## Development
 
-| Task | Command |
-|---|---|
-| Dev server | `npm run dev` |
-| Unit tests | `npm test` |
-| Type check | `npm run typecheck` |
-| Lint | `npm run lint` |
-| Production build | `npm run build` |
+```bash
+npm install
+npm run dev                         # the site and studio at http://localhost:3000
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a device or template, and for the pull request checklist.
+cd cli && npm install
+npm run build                       # bundles dist/cli.mjs
+node dist/cli.mjs render example/appshots.json
+npm run gallery                     # re-renders the images in this README and on the site
+```
 
-## Store requirements
+Before opening a pull request: `npm run lint && npm run typecheck && npm test && npm run build`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Output sizes follow Apple's [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications) and Google Play's [preview asset guidelines](https://support.google.com/googleplay/android-developer/answer/9866151). Stores change these occasionally. If you spot a mismatch, please [open an issue](https://github.com/portfolio-ltd/appshots/issues).
+## Upgrading from 1.x
 
-AppShots is not affiliated with Apple or Google. Device frames are generic illustrations drawn in code.
+`appshots-cli` 2 is a new renderer and a new config. `"template"` is now `"theme"` and the looks are new; `style` keys changed (`appshots schema` prints them all); captions take `*emphasis*`. `appshots check` names every key it no longer accepts.
 
 ## License
 
-[GNU AGPL-3.0](LICENSE) © Sagar Chand Agarwal and contributors. You're free to use, modify and self-host AppShots. If you run a modified version as a public service, you must publish your changes under the same license.
+[AGPL-3.0](LICENSE). The bundled typefaces are under the SIL Open Font License. AppShots is not affiliated with Apple or Google.

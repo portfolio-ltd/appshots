@@ -1,0 +1,3002 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://appshots.portfolio.ltd/schema.json",
+  "title": "AppShots config",
+  "type": "object",
+  "required": [
+    "devices",
+    "shots"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "out": {
+      "type": "string",
+      "description": "Output folder, relative to this file. Default \"appshots-out\"."
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "description": "App icon path, used by \"logo\"."
+        }
+      }
+    },
+    "theme": {
+      "enum": [
+        "marker",
+        "editorial",
+        "bubbly",
+        "night-glow",
+        "aurora",
+        "brutal",
+        "soft-daylight",
+        "swiss",
+        "terminal",
+        "pop",
+        "retro"
+      ],
+      "description": "marker: Hand-drawn outlines, crayon blobs and an underlined punchline on paper. editorial: Black on white, a light serif against a heavy sans, line-drawn devices. bubbly: Soft colour, rounded type and a line that threads through the whole set. night-glow: Near-black with a pool of coloured light behind each caption. aurora: A grainy mesh gradient, bold sans with a serif italic for the key words. brutal: Flat colour, thick black outlines, hard shadows and boxed keywords. soft-daylight: A pale wash with a tinted glow behind the device. Quiet and clean. swiss: Huge tight type on a strict left edge, numbered, no ornament. terminal: A dark grid, monospace type and a glowing wireframe. For developer tools. pop: One hue, alternating bold and pale panels, a matching clay device. retro: Sunburst rays, warm print colours, a fat soft serif and heavy grain."
+    },
+    "palette": {
+      "type": "string",
+      "description": "marker: cobalt, forest, ink, midnight. editorial: paper, ivory, noir. bubbly: sky, peach, mint, lemon. night-glow: aurora, violet, ember, emerald. aurora: dusk, ocean, peach, lime. brutal: acid, sun, mono. soft-daylight: lavender, sand, sage, sky. swiss: white, red, black, blue. terminal: phosphor, blueprint, amber, mono. pop: violet, emerald, coral, blue. retro: sunset, avocado, plum, night."
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bg": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "bg2": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "sub": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "pop": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "frame": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "card": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        },
+        "onAccent": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+      },
+      "description": "Colour overrides on top of the palette."
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "layout": {
+          "enum": [
+            "stack",
+            "hero",
+            "float",
+            "duo",
+            "full",
+            "statement"
+          ],
+          "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+        },
+        "text": {
+          "enum": [
+            "top",
+            "bottom"
+          ],
+          "description": "Caption above or below the device (left or right on wide canvases)."
+        },
+        "align": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "tilt": {
+          "type": "number",
+          "minimum": -45,
+          "maximum": 45,
+          "description": "Degrees clockwise."
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 200,
+          "description": "Device size, % of the layout's own."
+        },
+        "shiftX": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100,
+          "description": "Nudge the device, % of the canvas width."
+        },
+        "shiftY": {
+          "type": "number",
+          "minimum": -100,
+          "maximum": 100,
+          "description": "Nudge the device, % of the canvas height."
+        },
+        "frame": {
+          "enum": [
+            "real",
+            "clay",
+            "outline",
+            "sketch",
+            "card"
+          ],
+          "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+        },
+        "shadow": {
+          "enum": [
+            "soft",
+            "hard",
+            "glow",
+            "none"
+          ]
+        },
+        "headlineSize": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 250,
+          "description": "% of the theme's headline size."
+        },
+        "subSize": {
+          "type": "number",
+          "minimum": 40,
+          "maximum": 250,
+          "description": "% of the theme's subheading size."
+        },
+        "decor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Amount of decoration. 0 turns ornaments off."
+        },
+        "orientation": {
+          "enum": [
+            "portrait",
+            "landscape",
+            null
+          ]
+        }
+      },
+      "description": "Applied to every screenshot, on top of the theme."
+    },
+    "seed": {
+      "type": "integer",
+      "description": "Changes every seeded detail: blob shapes, where sparkles land."
+    },
+    "devices": {
+      "type": "object",
+      "description": "Device id → file pattern with {key}, or { files, style }.",
+      "additionalProperties": false,
+      "properties": {
+        "play-phone": {
+          "description": "Phone, 1080×1920. Required. 4+ at 1080×1920 or more to qualify for Play recommendations",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-tablet-7": {
+          "description": "7\" Tablet, 1080×1920. Optional. Google suggests 4+ for large-screen listings",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-tablet-10": {
+          "description": "10\" Tablet, 1440×2560. Optional. Google suggests 4+ for large-screen listings",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-chromebook": {
+          "description": "Chromebook, 1080×1920. Optional. Google suggests 4+ for large-screen listings",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-wear": {
+          "description": "Wear OS, 1080×1080. Required for Wear OS apps. App UI only: no device frames, captions or backgrounds",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-tv": {
+          "description": "Android TV, 1920×1080. Required for Android TV apps, along with a 1280×720 TV banner in Play Console",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-auto-portrait": {
+          "description": "Android Automotive (portrait), 800×1280. Required for non-parked car apps. Generic system UI only, no vehicle branding",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-auto-landscape": {
+          "description": "Android Automotive (landscape), 1024×768. Required for non-parked car apps. Generic system UI only, no vehicle branding",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-xr": {
+          "description": "Android XR, 3840×2400. Required for Android XR apps",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play-feature-graphic": {
+          "description": "Feature graphic, 1024×500. Required for every Play listing. Reuses your first phone screenshot unless you add one",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-iphone-6.9": {
+          "description": "iPhone 6.9\", 1320×2868. Dynamic Island, large. Optional; also covers the 6.5″ requirement",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-iphone-6.5": {
+          "description": "iPhone 6.5\", 1284×2778. Face ID, large. Required unless 6.9″ screenshots are provided",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-iphone-6.3": {
+          "description": "iPhone 6.3\", 1206×2622. Dynamic Island, medium. Required for every iPhone app",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-iphone-6.1": {
+          "description": "iPhone 6.1\", 1170×2532. Face ID, medium. Optional; scaled from 6.3″ if omitted",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-iphone-duo-inner": {
+          "description": "iPhone Duo (inner), 2007×2853. Unfolded display. Required from April 2027 for apps built with the iOS 27.1 SDK; earns the “optimized for iPhone Duo” badge",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-iphone-duo-outer": {
+          "description": "iPhone Duo (outer), 1398×2034. Cover display. Required from April 2027 for apps built with the iOS 27.1 SDK",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-ipad-13": {
+          "description": "iPad 13\", 2064×2752. Required for every iPad app",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-ipad-11": {
+          "description": "iPad 11\", 1668×2388. Optional; scaled from 13″ if omitted. Also covers current iPad mini",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-ipad-mini": {
+          "description": "iPad 9.7\", 1536×2048. Optional; older iPads and iPad mini 4–5. Scaled from 10.5″ if omitted",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "ios-watch": {
+          "description": "Apple Watch, 422×514. Required for watchOS apps. Use the same size in every localization",
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "files"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "files": {
+                  "type": "string"
+                },
+                "style": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "layout": {
+                      "enum": [
+                        "stack",
+                        "hero",
+                        "float",
+                        "duo",
+                        "full",
+                        "statement"
+                      ],
+                      "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+                    },
+                    "text": {
+                      "enum": [
+                        "top",
+                        "bottom"
+                      ],
+                      "description": "Caption above or below the device (left or right on wide canvases)."
+                    },
+                    "align": {
+                      "enum": [
+                        "left",
+                        "center",
+                        "right"
+                      ]
+                    },
+                    "tilt": {
+                      "type": "number",
+                      "minimum": -45,
+                      "maximum": 45,
+                      "description": "Degrees clockwise."
+                    },
+                    "scale": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 200,
+                      "description": "Device size, % of the layout's own."
+                    },
+                    "shiftX": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas width."
+                    },
+                    "shiftY": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100,
+                      "description": "Nudge the device, % of the canvas height."
+                    },
+                    "frame": {
+                      "enum": [
+                        "real",
+                        "clay",
+                        "outline",
+                        "sketch",
+                        "card"
+                      ],
+                      "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+                    },
+                    "shadow": {
+                      "enum": [
+                        "soft",
+                        "hard",
+                        "glow",
+                        "none"
+                      ]
+                    },
+                    "headlineSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's headline size."
+                    },
+                    "subSize": {
+                      "type": "number",
+                      "minimum": 40,
+                      "maximum": 250,
+                      "description": "% of the theme's subheading size."
+                    },
+                    "decor": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100,
+                      "description": "Amount of decoration. 0 turns ornaments off."
+                    },
+                    "orientation": {
+                      "enum": [
+                        "portrait",
+                        "landscape",
+                        null
+                      ]
+                    }
+                  }
+                },
+                "headline": {
+                  "type": "string"
+                },
+                "subheading": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Fills {key} in the file patterns and names the output file."
+          },
+          "headline": {
+            "type": "string",
+            "description": "*Asterisks* emphasise words; \\n starts a new line."
+          },
+          "subheading": {
+            "type": "string",
+            "description": "One short supporting line."
+          },
+          "kicker": {
+            "type": "string",
+            "description": "A short label above the headline."
+          },
+          "badge": {
+            "type": "string",
+            "description": "A sticker on the device's corner, e.g. \"Ages 3–8\"."
+          },
+          "laurel": {
+            "type": "string",
+            "description": "Text between two laurel branches. App Store only."
+          },
+          "quote": {
+            "description": "A testimonial card over the device. App Store only.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "by": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "rating": {
+            "description": "Five stars with an optional score and label. App Store only.",
+            "oneOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5
+              },
+              {
+                "type": "object",
+                "required": [
+                  "stars"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "stars": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "logo": {
+            "type": "boolean",
+            "description": "Show the app icon and name above the caption."
+          },
+          "with": {
+            "type": "string",
+            "description": "duo layout: the key of the screenshot on the second device."
+          },
+          "colors": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "bg": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "bg2": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "ink": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "sub": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "pop": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "frame": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "card": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              },
+              "onAccent": {
+                "type": "string",
+                "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+              }
+            }
+          },
+          "stickers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "src"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
+                },
+                "size": {
+                  "type": "number"
+                },
+                "rotate": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "layout": {
+            "enum": [
+              "stack",
+              "hero",
+              "float",
+              "duo",
+              "full",
+              "statement"
+            ],
+            "description": "stack: caption then a large device. hero: oversized tilted device. float: the whole device. duo: two devices. full: screenshot fills the canvas. statement: type only."
+          },
+          "text": {
+            "enum": [
+              "top",
+              "bottom"
+            ],
+            "description": "Caption above or below the device (left or right on wide canvases)."
+          },
+          "align": {
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "tilt": {
+            "type": "number",
+            "minimum": -45,
+            "maximum": 45,
+            "description": "Degrees clockwise."
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 200,
+            "description": "Device size, % of the layout's own."
+          },
+          "shiftX": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "description": "Nudge the device, % of the canvas width."
+          },
+          "shiftY": {
+            "type": "number",
+            "minimum": -100,
+            "maximum": 100,
+            "description": "Nudge the device, % of the canvas height."
+          },
+          "frame": {
+            "enum": [
+              "real",
+              "clay",
+              "outline",
+              "sketch",
+              "card"
+            ],
+            "description": "real: metal phone. clay: matte. outline: line drawing. sketch: marker outline. card: no device."
+          },
+          "shadow": {
+            "enum": [
+              "soft",
+              "hard",
+              "glow",
+              "none"
+            ]
+          },
+          "headlineSize": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 250,
+            "description": "% of the theme's headline size."
+          },
+          "subSize": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 250,
+            "description": "% of the theme's subheading size."
+          },
+          "decor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Amount of decoration. 0 turns ornaments off."
+          },
+          "orientation": {
+            "enum": [
+              "portrait",
+              "landscape",
+              null
+            ]
+          }
+        }
+      }
+    },
+    "locale": {
+      "type": "string",
+      "description": "The language the captions under \"shots\" are written in. Default \"en-US\"."
+    },
+    "locales": {
+      "type": "object",
+      "description": "Translated captions: locale → shot key → text.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "headline": {
+              "type": "string",
+              "description": "*Asterisks* emphasise words; \\n starts a new line."
+            },
+            "subheading": {
+              "type": "string",
+              "description": "One short supporting line."
+            },
+            "kicker": {
+              "type": "string",
+              "description": "A short label above the headline."
+            },
+            "badge": {
+              "type": "string",
+              "description": "A sticker on the device's corner, e.g. \"Ages 3–8\"."
+            },
+            "laurel": {
+              "type": "string",
+              "description": "Text between two laurel branches. App Store only."
+            },
+            "quote": {
+              "description": "A testimonial card over the device. App Store only.",
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "text"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "by": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
