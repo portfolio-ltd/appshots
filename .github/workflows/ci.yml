@@ -38,6 +38,8 @@ jobs:
         working-directory: cli
       - run: npm run build
         working-directory: cli
-      # Smoke test: render the bundled example and check a real image came out.
+      # Smoke test: check and render the bundled example, and see that a real image came out.
+      - run: node dist/cli.mjs check example/appshots.json --strict
+        working-directory: cli
       - run: npm run example && test -s example/out/app-store/iphone-6.9/01-today.png
         working-directory: cli

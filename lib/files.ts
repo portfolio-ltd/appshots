@@ -1,10 +1,11 @@
 /**
- * Screenshot and overlay files, kept in IndexedDB so a draft survives reloads.
- * Nothing here leaves the browser.
+ * The raw captures of the studio's project, kept in IndexedDB so a draft
+ * survives a reload. Nothing here leaves the browser.
  */
 
 const DB_NAME = "appshots";
 const STORE = "files";
+const PREFIX = "capture:";
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
@@ -30,37 +31,41 @@ async function tx<T>(mode: IDBTransactionMode, fn: (store: IDBObjectStore) => ID
   });
 }
 
-const shotKey = (deviceId: string) => `shots:${deviceId}`;
-const overlayKey = (overlayId: string) => `overlay:${overlayId}`;
-
-export async function loadShots(deviceId: string): Promise<File[]> {
+/** Every stored capture, by shot key. Empty when storage is unavailable (private mode). */
+export async function loadCaptures(): Promise<Record<string, Blob>> {
   try {
-    return ((await tx("readonly", (s) => s.get(shotKey(deviceId)))) as File[] | undefined) ?? [];
+    const range = IDBKeyRange.bound(PREFIX, `${PREFIX}￿`);
+    const [keys, values] = await Promise.all([
+      tx("readonly", (s) => s.getAllKeys(range)),
+      tx("readonly", (s) => s.getAll(range)),
+    ]);
+    return Object.fromEntries(keys.map((k, i) => [String(k).slice(PREFIX.length), values[i] as Blob]));
   } catch {
-    return [];
+    return {};
   }
 }
 
-export async function saveShots(deviceId: string, files: File[]): Promise<void> {
-  await tx("readwrite", (s) => s.put(files, shotKey(deviceId)));
-}
-
-export async function loadOverlayFile(overlayId: string): Promise<Blob | null> {
+export async function saveCapture(key: string, file: Blob): Promise<void> {
   try {
-    return ((await tx("readonly", (s) => s.get(overlayKey(overlayId)))) as Blob | undefined) ?? null;
+    await tx("readwrite", (s) => s.put(file, PREFIX + key));
   } catch {
-    return null;
+    // The studio keeps working from memory.
   }
 }
 
-export async function saveOverlayFile(overlayId: string, file: Blob): Promise<void> {
-  await tx("readwrite", (s) => s.put(file, overlayKey(overlayId)));
+export async function deleteCapture(key: string): Promise<void> {
+  try {
+    await tx("readwrite", (s) => s.delete(PREFIX + key));
+  } catch {
+    // Nothing to delete.
+  }
 }
 
-export async function clearFiles(): Promise<void> {
+/** Removes everything, including what earlier versions of the app stored. */
+export async function clearCaptures(): Promise<void> {
   try {
     await tx("readwrite", (s) => s.clear());
   } catch {
-    // Storage unavailable (private mode) — nothing to clear.
+    // Nothing to clear.
   }
 }
