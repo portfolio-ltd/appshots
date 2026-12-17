@@ -1,6 +1,6 @@
 ---
 name: appshots
-description: Design and render App Store and Google Play screenshots from raw app captures with appshots-cli. Use when the user wants store screenshots, a store listing refresh, a Play feature graphic, localized screenshots, or fastlane screenshot folders, or mentions appshots or appshots.json. Covers writing captions, choosing a theme and layouts, rendering exact store sizes offline, and checking the set against store rules.
+description: Design and render App Store and Google Play screenshots from raw app captures with appshots-cli. Use when the user wants store screenshots, a store listing refresh, a Play feature graphic, localized screenshots, or fastlane screenshot folders, or mentions appshots or appshots.json. Also use when the user shares reference screenshots from another app and wants theirs in that style. Covers writing captions, choosing a theme and layouts, matching a reference, rendering exact store sizes for every device offline, and checking the set against store rules.
 ---
 
 # AppShots
@@ -84,6 +84,81 @@ npx appshots-cli@2 render --fastlane   # or straight into fastlane/ for deliver 
 ```
 
 Tell the user where the files are and show them the contact sheet.
+
+## Matching a reference
+
+When the user shares screenshots they like (another app's store listing, a
+design they saved), carry over the *style*: colours, type mood, composition and
+rhythm. Do not copy the other app's artwork, wording, logo or name.
+
+1. **Look at the reference** and write down, for the set as a whole:
+   - background: paper, flat colour, gradient, dark, pattern
+   - type: heavy sans, light serif, rounded, monospace, handwritten; how the key words are marked (underline, highlight, box, italic serif, colour)
+   - device: realistic, single-colour clay, line drawing, hand-drawn, or none; whole or cropped; tilted or straight; one or two
+   - caption: above or below, centred or left
+   - ornaments: sparkles, blobs, a line running through the set, grain, none
+   - extras: badges, star ratings, laurels, testimonial cards, an app icon row
+   - rhythm: what changes from one screenshot to the next
+2. **Read its colours.** If the reference is a file, run
+   `npx appshots-cli@2 colors reference.png`. It prints the picture's colours
+   and a starting `"colors"` block. `bg` is reliable (it is read from the
+   picture's edges). `ink` and `accent` are guesses that can pick up the
+   pictured app's own UI, so check them against what you see and take the
+   right hex from the list. If the reference was pasted and is not on disk,
+   estimate the colours by eye.
+3. **Pick the closest theme**, then override what differs:
+
+   | The reference has | Start from | Then set |
+   | --- | --- | --- |
+   | Marker or crayon drawing, paper, underlined words | `marker` | `colors.ink` (the line colour), `colors.accent` (the crayon) |
+   | Black and white, serif mixed with sans, line-drawn phone | `editorial` | palette `noir` when it is dark |
+   | Pastel, rounded type, a line threading through | `bubbly` | `colors.bg`, `colors.accent` |
+   | Dark with coloured light | `night-glow` | `colors.accent` |
+   | Soft multi-colour gradient | `aurora` | `colors.bg`, `colors.bg2`, `colors.accent` |
+   | Flat colour, thick black outlines, hard shadows | `brutal` | `colors.bg` |
+   | Pale and quiet, realistic device | `soft-daylight` | `colors.bg`, `colors.accent` |
+   | Huge left-aligned type, numbered, no ornament | `swiss` | `colors.accent` |
+   | Grid, monospace, neon | `terminal` | `colors.accent` |
+   | One brand colour, bold and pale panels alternating | `pop` | `colors.accent` |
+   | Sunburst, warm print colours, grain | `retro` | `colors.bg`, `colors.accent` |
+
+   Top-level `"style"` changes the whole set: `frame` for the device
+   treatment, `align`, `shadow`, `decor` (0 removes the ornaments).
+4. **Mirror the rhythm** shot by shot: give each screenshot the `layout`,
+   `text` position, `tilt` and `scale` of the reference screenshot in the same
+   position, and add the same kind of extras (`kicker`, `badge`, `rating`,
+   `laurel`, `quote`, `logo`) where the reference has them and the user can
+   supply true content for them.
+5. **Render a draft and compare** it with the reference side by side. Fix the
+   biggest difference first. Stop after three rounds and tell the user plainly
+   what the renderer cannot reproduce: custom illustration, 3D devices,
+   typefaces outside its nine, free-form collage.
+
+## Every device from one set of captures
+
+One `shots` list feeds every device under `devices`. Add each size the user
+needs; the output folder gets one sub-folder per device, named for the store.
+
+```json
+"devices": {
+  "ios-iphone-6.9": "shots/iphone-{key}.png",
+  "ios-ipad-13": "shots/ipad-{key}.png",
+  "ios-iphone-duo-inner": "shots/duo-{key}.png",
+  "ios-watch": "shots/watch-{key}.png",
+  "play-phone": "shots/android-{key}.png",
+  "play-tablet-10": "shots/android-tablet-{key}.png",
+  "play-feature-graphic": { "files": "shots/android-{key}.png", "headline": "Habits that *stick*" }
+}
+```
+
+- Use real captures from each kind of device where they exist: an iPad
+  listing must show the iPad UI. When the user only has phone captures and
+  wants a quick draft of other sizes, a device may reuse another's pattern.
+- A device whose capture for a shot is missing skips that shot and says so.
+- Apple Watch, Wear OS and Android Automotive take the bare UI: the capture
+  is fitted to the store size with no caption or frame.
+- Captures need not be at the store's pixel size. The output always is.
+- `-d <id>` renders one device while iterating; render them all at the end.
 
 ## Captions
 

@@ -31,6 +31,7 @@ adb exec-out screencap -p > screenshots/app-today.png         # Android
 | `appshots try [config]` | Write `themes.png`: your first screens in every theme. `-t <theme>` shows that theme's palettes instead; `--count <n>` sets how many screens |
 | `appshots render [config]` | Render every screenshot at store size, and a contact sheet per device in `preview/` |
 | `appshots check [config]` | Validate the config and check it against App Store and Google Play rules |
+| `appshots colors <image…>` | Read the colours of a reference picture and print them as a `"colors"` block for the config |
 | `appshots themes` | List themes and their palettes |
 | `appshots devices` | List device ids, pixel sizes and how many images each store takes |
 | `appshots schema` | Print the JSON Schema for `appshots.json` |
@@ -168,6 +169,10 @@ The repository is also an agent skill that drives this CLI: it looks at the capt
 /plugin install appshots --marketplace portfolio-ltd/appshots     # Claude Code
 npx skills add portfolio-ltd/appshots                              # other agents
 ```
+
+### From a reference
+
+Paste screenshots you like into the agent session, or point it at the files, and ask for yours "in this style". The skill has the agent read the reference's colours (`appshots colors`), pick the closest theme, mirror its composition screenshot by screenshot, render, and compare. It carries over the style, not the other app's artwork or wording.
 
 ## Upgrading from 1.x
 

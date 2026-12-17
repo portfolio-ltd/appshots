@@ -58,6 +58,16 @@ npx skills add portfolio-ltd/appshots
 
 Then ask for "store screenshots for this app".
 
+**From a reference.** Paste screenshots you like into the session (another listing, a saved design) and ask for yours in that style. The agent reads the reference's colours with `appshots colors`, picks the closest theme, mirrors its composition screenshot by screenshot, renders for every device you list (iPhone, iPad, iPhone Duo, Apple Watch, Android phones and tablets) and compares the result with the reference. It carries over the style, not the other app's artwork or wording.
+
+For an agent without skill support, this rule in its instructions file does the same:
+
+```
+For store screenshots, use appshots-cli (npx appshots-cli@2 help). Read
+https://raw.githubusercontent.com/portfolio-ltd/appshots/main/skills/appshots/SKILL.md
+first and follow it.
+```
+
 ## Themes
 
 Eleven themes. A theme sets the type pairing, how the device is drawn, how key words are marked, and a composition for each position in the set. Each has several palettes, and your brand colour drops in with `"colors": { "accent": "#…" }`.
