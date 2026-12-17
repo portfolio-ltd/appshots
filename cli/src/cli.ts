@@ -1,4 +1,4 @@
-import { loadImage } from "@napi-rs/canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { existsSync, watch } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -16,6 +16,7 @@ import {
 import { DEVICE_SPECS } from "../../lib/devices";
 import { DEFAULT_THEME, LAYOUTS, THEMES, getTheme } from "../../lib/themes";
 import { contactSheet, encode, forgetImages, renderJob, type Rendered, type SheetRow } from "./engine";
+import { readPalette } from "../../lib/palette";
 import { configFromImages, type FoundImage } from "../../lib/scan";
 
 declare const __VERSION__: string;
@@ -365,6 +366,33 @@ function listThemes(flags: Flags) {
   console.log(`\n  ${dim(`Layouts: ${LAYOUTS.join(", ")}.`)}\n  ${dim('Run "appshots try" to see every theme on your own screenshots.')}`);
 }
 
+// ── colors: read a reference picture's palette ─────────────────────────────────
+
+async function colors(flags: Flags) {
+  if (flags.positional.length === 0) fail('Give one or more images: "appshots colors reference.png".');
+  const results = [];
+  for (const file of flags.positional) {
+    const image = await loadImage(path.resolve(file)).catch(() => fail(`${shown(path.resolve(file))} could not be read as an image.`));
+    // Colours survive downscaling; the smaller canvas keeps this instant on a 4K screenshot.
+    const scale = Math.min(1, 400 / Math.max(image.width, image.height));
+    const width = Math.max(1, Math.round(image.width * scale));
+    const height = Math.max(1, Math.round(image.height * scale));
+    const canvas = createCanvas(width, height);
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(image, 0, 0, width, height);
+    results.push({ file, ...readPalette(ctx.getImageData(0, 0, width, height).data, width, height) });
+  }
+  if (flags.json) {
+    console.log(JSON.stringify(results, null, 2));
+    return;
+  }
+  for (const r of results) {
+    console.log(bold(r.file));
+    for (const s of r.swatches) console.log(`  ${s.hex}  ${`${Math.round(s.share * 100)}%`.padStart(4)}`);
+    console.log(`  ${dim("for appshots.json:")} "colors": ${JSON.stringify(r.suggested)}\n`);
+  }
+}
+
 async function check(flags: Flags) {
   const { config, file } = await loadConfig(flags);
   const findings = lintConfig(config);
@@ -384,6 +412,7 @@ ${bold("Usage")}
   appshots try [config]         One image showing your screens in every theme
   appshots render [config]      Render every screenshot at exact store sizes
   appshots check [config]       Check the config against App Store and Play rules
+  appshots colors <image…>      Read the palette of a reference picture, as "colors" for the config
   appshots themes | devices     List theme ids and palettes, or device ids and sizes
   appshots schema               Print the JSON Schema for appshots.json
 
@@ -414,6 +443,7 @@ async function main() {
     case "try": return tryThemes(parseFlags(rest));
     case "init": return init(parseFlags(rest));
     case "check": case "lint": return check(parseFlags(rest));
+    case "colors": return colors(parseFlags(rest));
     case "devices": return listDevices(parseFlags(rest));
     case "themes": return listThemes(parseFlags(rest));
     case "schema": console.log(JSON.stringify(configSchema(), null, 2)); return;
