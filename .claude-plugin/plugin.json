@@ -1,6 +1,6 @@
 {
   "name": "appshots",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Turn raw app captures into designed, store-size App Store and Google Play screenshots. Writes the captions, picks a theme, renders offline with appshots-cli and checks the result against store rules.",
   "author": { "name": "Portfolio Ltd", "url": "https://portfolio.ltd" },
   "homepage": "https://appshots.portfolio.ltd",
